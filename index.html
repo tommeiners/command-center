@@ -1,0 +1,1038 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>Tom's Command Center — Life, Ministry & Seminary</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; -webkit-tap-highlight-color: transparent; }
+    .safe-bottom { padding-bottom: env(safe-area-inset-bottom, 16px); }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+  <link rel="manifest" href="./manifest.json" />
+  <meta name="theme-color" content="#047857" />
+  <meta name="apple-mobile-web-app-title" content="Command Center" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
+</head>
+<body class="bg-stone-50 text-stone-900 min-h-screen pb-24 md:pb-10">
+
+  <!-- Top Header -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-stone-200">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-9 h-9 rounded-xl bg-emerald-700 text-white flex items-center justify-center shrink-0 shadow-sm">
+          <i data-lucide="compass" class="w-5 h-5"></i>
+        </div>
+        <div class="min-w-0">
+          <h1 class="text-base font-bold tracking-tight text-stone-900 truncate">Tom's Command Center</h1>
+          <p id="header-subtitle" class="text-xs text-stone-500 truncate">Mon, Dec 14, 2026 • Proactive Daily Rhythm</p>
+        </div>
+      </div>
+
+      <!-- Desktop Nav -->
+      <nav class="hidden md:flex items-center gap-1 bg-stone-100 p-1 rounded-xl">
+        <button data-tab="today" class="nav-btn px-3 py-1.5 rounded-lg text-sm font-medium transition">Today</button>
+        <button data-tab="schedule" class="nav-btn px-3 py-1.5 rounded-lg text-sm font-medium transition">Time-Block</button>
+        <button data-tab="trackers" class="nav-btn px-3 py-1.5 rounded-lg text-sm font-medium transition">Trackers</button>
+        <button data-tab="backlog" class="nav-btn px-3 py-1.5 rounded-lg text-sm font-medium transition">RGC &amp; Backlog</button>
+        <button data-tab="sync" class="nav-btn px-3 py-1.5 rounded-lg text-sm font-medium transition">Sync</button>
+      </nav>
+
+      <button id="quick-add-btn" class="shrink-0 inline-flex items-center gap-1.5 bg-emerald-700 hover:bg-emerald-800 active:scale-95 text-white text-xs sm:text-sm font-semibold px-3 py-2 rounded-xl shadow-sm transition">
+        <i data-lucide="plus" class="w-4 h-4"></i>
+        <span>Quick Add</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-5xl mx-auto px-4 pt-4 space-y-5">
+
+    <!-- ==================== VIEW: TODAY ==================== -->
+    <section id="view-today" class="space-y-5">
+
+      <!-- Shift & Energy Banner -->
+      <div class="bg-white rounded-2xl border border-stone-200 p-4 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <span id="today-day-badge" class="text-xs font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-stone-100 text-stone-700">Monday, Dec 14</span>
+              <span id="today-shift-pill" class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200">OFF</span>
+            </div>
+            <p id="today-window-summary" class="text-sm text-stone-600 mt-1.5">
+              Protected window: <strong class="text-stone-900">2:00 PM – 5:00 PM</strong> (3 hrs). Elder Meeting tonight at 7:00 PM.
+            </p>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <label for="today-shift-select" class="text-xs font-medium text-stone-500">Today's Shift:</label>
+            <select id="today-shift-select" class="text-xs sm:text-sm font-medium bg-stone-50 border border-stone-300 rounded-xl px-2.5 py-1.5 text-stone-800 focus:outline-none focus:ring-2 focus:ring-emerald-600">
+              <option value="OFF">OFF</option>
+              <option value="AM/MD">RAL+COA (AM/MD) 3a–11a</option>
+              <option value="DAY">RAL+COA (DAY) 9a–4p</option>
+              <option value="PM">RAL+COA (PM) 2p–11p</option>
+              <option value="VACATION">VACATION TIME</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Anti-Decision-Fatigue: Top 3 Next Best Actions -->
+      <div class="bg-gradient-to-br from-emerald-900 to-emerald-800 text-white rounded-2xl p-4 sm:p-5 shadow-md">
+        <div class="flex items-center justify-between gap-2 mb-3">
+          <div class="flex items-center gap-2">
+            <i data-lucide="sparkles" class="w-4 h-4 text-emerald-300"></i>
+            <h2 class="text-sm sm:text-base font-bold">Top 3 Next Actions (Zero Decision Fatigue)</h2>
+          </div>
+          <button id="refresh-top3-btn" class="text-xs text-emerald-200 hover:text-white underline underline-offset-2">Auto-pick</button>
+        </div>
+        <p class="text-xs text-emerald-100/90 mb-3">Automatically chosen from your priority backlog to fit today's open time blocks.</p>
+        <div id="top3-list" class="space-y-2"></div>
+      </div>
+
+      <!-- Daily Spiritual & Seminary Habit Strip -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <!-- Ephesians Memory -->
+        <div class="bg-white rounded-2xl border border-stone-200 p-3.5 shadow-sm flex flex-col justify-between">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="text-[11px] font-semibold uppercase tracking-wider text-amber-700">Ephesians Memory</span>
+              <h3 id="habit-eph-ref" class="text-sm font-bold text-stone-900 mt-0.5">Week 1: Eph 1:1–3</h3>
+            </div>
+            <button id="habit-eph-btn" class="px-2.5 py-1.5 rounded-xl text-xs font-semibold transition"></button>
+          </div>
+          <div class="mt-3">
+            <div class="flex justify-between text-[11px] text-stone-500 mb-1">
+              <span id="habit-eph-progress-label">0 / 52 weeks</span>
+              <span>3 verses/wk</span>
+            </div>
+            <div class="w-full h-1.5 bg-stone-100 rounded-full overflow-hidden">
+              <div id="habit-eph-bar" class="h-full bg-amber-500 rounded-full transition-all" style="width: 2%"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Seminary 1-Week-Ahead Reading -->
+        <div class="bg-white rounded-2xl border border-stone-200 p-3.5 shadow-sm flex flex-col justify-between">
+          <div class="flex items-start justify-between gap-2">
+            <div class="min-w-0">
+              <span class="text-[11px] font-semibold uppercase tracking-wider text-indigo-700">1-Wk Ahead Reading</span>
+              <h3 id="habit-read-title" class="text-sm font-bold text-stone-900 mt-0.5 truncate">ETH 5100: Ch. 1–2</h3>
+              <p id="habit-read-sub" class="text-xs text-stone-500">12 pages today</p>
+            </div>
+            <button id="habit-read-btn" class="shrink-0 px-2.5 py-1.5 rounded-xl text-xs font-semibold transition"></button>
+          </div>
+          <p class="text-[11px] text-stone-400 mt-2">Split evenly 7 days before due date</p>
+        </div>
+
+        <!-- Core Member Outreach -->
+        <div class="bg-white rounded-2xl border border-stone-200 p-3.5 shadow-sm flex flex-col justify-between">
+          <div class="flex items-start justify-between gap-2">
+            <div class="min-w-0">
+              <span class="text-[11px] font-semibold uppercase tracking-wider text-teal-700">Core Member Call</span>
+              <h3 id="habit-member-name" class="text-sm font-bold text-stone-900 mt-0.5 truncate">Next up: Core Member</h3>
+              <p id="habit-member-sub" class="text-xs text-stone-500">10-min check-in call</p>
+            </div>
+            <button id="habit-member-btn" class="shrink-0 px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-teal-50 text-teal-800 border border-teal-200 hover:bg-teal-100 transition">Log Call</button>
+          </div>
+          <p id="habit-member-count" class="text-[11px] text-stone-400 mt-2">0 contacted this week</p>
+        </div>
+      </div>
+
+      <!-- Today's Auto-Time-Blocked Timeline + Checklist -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <!-- Auto Time-Blocks Preview -->
+        <div class="bg-white rounded-2xl border border-stone-200 p-4 shadow-sm">
+          <div class="flex items-center justify-between mb-3">
+            <h2 class="text-sm font-bold text-stone-900 flex items-center gap-2">
+              <i data-lucide="clock" class="w-4 h-4 text-emerald-700"></i>
+              Today's Auto Time-Blocks
+            </h2>
+            <button data-jump="schedule" class="text-xs font-medium text-emerald-700 hover:underline">Full Planner →</button>
+          </div>
+          <div id="today-blocks-list" class="space-y-2"></div>
+        </div>
+
+        <!-- Quick Today Checklist -->
+        <div class="bg-white rounded-2xl border border-stone-200 p-4 shadow-sm">
+          <div class="flex items-center justify-between mb-3">
+            <h2 class="text-sm font-bold text-stone-900 flex items-center gap-2">
+              <i data-lucide="check-square" class="w-4 h-4 text-emerald-700"></i>
+              Today's Checklist
+            </h2>
+            <span id="today-checklist-count" class="text-xs font-medium text-stone-500">0/0 done</span>
+          </div>
+          <div id="today-checklist" class="space-y-2"></div>
+          <form id="inline-today-form" class="mt-3 flex gap-2">
+            <input id="inline-today-input" type="text" placeholder="Add a task for today..." class="flex-1 text-sm bg-stone-50 border border-stone-200 rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+            <button type="submit" class="px-3 py-2 bg-stone-900 text-white text-xs font-semibold rounded-xl hover:bg-stone-800 transition">Add</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW: TIME-BLOCK PLANNER ==================== -->
+    <section id="view-schedule" class="hidden space-y-4">
+      <div class="bg-white rounded-2xl border border-stone-200 p-4 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+          <div>
+            <h2 class="text-base font-bold text-stone-900">Automatic Time-Block Engine</h2>
+            <p class="text-xs text-stone-500">Pick any day &amp; weather shift to see protected blocks and auto-slotted tasks.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <select id="planner-day-select" class="text-xs sm:text-sm font-medium bg-stone-50 border border-stone-300 rounded-xl px-2.5 py-1.5">
+              <option value="0">Sun (Dec 20)</option>
+              <option value="1" selected>Mon (Dec 14)</option>
+              <option value="2">Tue (Dec 15)</option>
+              <option value="3">Wed (Dec 16)</option>
+              <option value="4">Thu (Dec 17)</option>
+              <option value="5">Fri (Dec 18)</option>
+              <option value="6">Sat (Dec 19)</option>
+            </select>
+            <select id="planner-shift-select" class="text-xs sm:text-sm font-medium bg-stone-50 border border-stone-300 rounded-xl px-2.5 py-1.5">
+              <option value="OFF">OFF</option>
+              <option value="AM/MD">AM/MD (3a–11a)</option>
+              <option value="DAY">DAY (9a–4p)</option>
+              <option value="PM">PM (2p–11p)</option>
+              <option value="VACATION">VACATION</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Shift Reference Pills -->
+        <div class="flex flex-wrap gap-1.5 mb-4 text-[11px]">
+          <span class="px-2 py-1 rounded-lg bg-sky-50 text-sky-800 border border-sky-200">Work Shift</span>
+          <span class="px-2 py-1 rounded-lg bg-rose-50 text-rose-800 border border-rose-200">Family Protected</span>
+          <span class="px-2 py-1 rounded-lg bg-purple-50 text-purple-800 border border-purple-200">Church / Calendar</span>
+          <span class="px-2 py-1 rounded-lg bg-indigo-50 text-indigo-800 border border-indigo-200">Seminary</span>
+          <span class="px-2 py-1 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-200 font-medium">Auto-Slotted Focus</span>
+        </div>
+
+        <div id="planner-timeline" class="space-y-2"></div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW: TRACKERS ==================== -->
+    <section id="view-trackers" class="hidden space-y-5">
+      <!-- 1. Ephesians 52-Week Memory -->
+      <div class="bg-white rounded-2xl border border-stone-200 p-4 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+          <div>
+            <h2 class="text-base font-bold text-stone-900">Ephesians Scripture Memory (52 Weeks • 3 Verses/Wk)</h2>
+            <p class="text-xs text-stone-500">From your Personal Development Plan: store the entire book in 1 year.</p>
+          </div>
+          <span id="eph-total-badge" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-amber-50 text-amber-800 border border-amber-200 self-start">0 / 52 Weeks</span>
+        </div>
+        <div id="eph-weeks-grid" class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 gap-2 max-h-64 overflow-y-auto pr-1"></div>
+      </div>
+
+      <!-- 2. 1-Week-Ahead Reading Splitter -->
+      <div class="bg-white rounded-2xl border border-stone-200 p-4 shadow-sm">
+        <div class="flex items-center justify-between mb-3">
+          <div>
+            <h2 class="text-base font-bold text-stone-900">Seminary Reading (1-Week-Ahead Splitter)</h2>
+            <p class="text-xs text-stone-500">Splits reading evenly across 6 days starting 7 days before due date.</p>
+          </div>
+        </div>
+        <form id="reading-form" class="grid grid-cols-1 sm:grid-cols-4 gap-2 mb-4">
+          <input id="read-course" type="text" placeholder="Course (e.g. ETH 5100)" required class="text-sm bg-stone-50 border border-stone-200 rounded-xl px-3 py-2" />
+          <input id="read-title" type="text" placeholder="Reading title" required class="text-sm bg-stone-50 border border-stone-200 rounded-xl px-3 py-2" />
+          <input id="read-pages" type="number" min="6" placeholder="Total pages" required class="text-sm bg-stone-50 border border-stone-200 rounded-xl px-3 py-2" />
+          <div class="flex gap-2">
+            <input id="read-due" type="date" required class="flex-1 text-sm bg-stone-50 border border-stone-200 rounded-xl px-2.5 py-2" />
+            <button type="submit" class="px-3.5 py-2 bg-indigo-700 text-white text-xs font-semibold rounded-xl hover:bg-indigo-800 transition">Split</button>
+          </div>
+        </form>
+        <div id="reading-list" class="space-y-2.5"></div>
+      </div>
+
+      <!-- 3. Core Church Member Outreach -->
+      <div class="bg-white rounded-2xl border border-stone-200 p-4 shadow-sm">
+        <div class="flex items-center justify-between mb-3">
+          <div>
+            <h2 class="text-base font-bold text-stone-900">Core Church Member Outreach</h2>
+            <p class="text-xs text-stone-500">Regularly calling or meeting with core members while Redemption Grove is small.</p>
+          </div>
+        </div>
+        <form id="member-form" class="flex flex-col sm:flex-row gap-2 mb-4">
+          <input id="member-name-input" type="text" placeholder="Member or family name" required class="flex-1 text-sm bg-stone-50 border border-stone-200 rounded-xl px-3 py-2" />
+          <input id="member-note-input" type="text" placeholder="Prayer / follow-up note (optional)" class="flex-1 text-sm bg-stone-50 border border-stone-200 rounded-xl px-3 py-2" />
+          <button type="submit" class="px-4 py-2 bg-teal-700 text-white text-xs font-semibold rounded-xl hover:bg-teal-800 transition">Add Member</button>
+        </form>
+        <div id="member-list" class="space-y-2"></div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW: RGC & BACKLOG ==================== -->
+    <section id="view-backlog" class="hidden space-y-4">
+      <div class="bg-white rounded-2xl border border-stone-200 p-4 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+          <div>
+            <h2 class="text-base font-bold text-stone-900">Redemption Grove &amp; Master Backlog</h2>
+            <p class="text-xs text-stone-500">Send any item to Today's Checklist so you never lose track of church plant or ministry prep.</p>
+          </div>
+          <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1 sm:pb-0">
+            <button data-filter="ALL" class="filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold">All</button>
+            <button data-filter="Redemption Grove" class="filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold">Redemption Grove</button>
+            <button data-filter="Redeemer" class="filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold">Redeemer</button>
+            <button data-filter="Seminary" class="filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold">Seminary</button>
+            <button data-filter="Family" class="filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold">Family</button>
+          </div>
+        </div>
+        <div id="backlog-list" class="space-y-2"></div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW: SYNC & SETUP ==================== -->
+    <section id="view-sync" class="hidden space-y-4">
+      <div class="bg-white rounded-2xl border border-stone-200 p-4 sm:p-5 shadow-sm space-y-4">
+        <h2 class="text-base font-bold text-stone-900">Google Workspace, Skylight &amp; Planning Center Sync</h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200 space-y-1.5">
+            <h3 class="text-sm font-bold text-emerald-950">1. Skylight Two-Way Sync</h3>
+            <p class="text-xs text-emerald-900">Use your Google Workspace email when connecting Skylight:</p>
+            <div class="flex items-center gap-2 mt-1">
+              <code class="text-xs font-semibold bg-white px-2.5 py-1.5 rounded-lg border border-emerald-200 text-stone-900 select-all">tommeinersweather@gmail.com</code>
+              <button id="copy-email-btn" class="text-xs font-semibold px-2.5 py-1.5 rounded-lg bg-emerald-700 text-white hover:bg-emerald-800">Copy</button>
+            </div>
+            <p class="text-[11px] text-emerald-800 pt-1">Tip: In Skylight App → Calendar Sync → Google Calendar, sign in with this email and enable two-way sync for your main &amp; Family calendars.</p>
+          </div>
+
+          <div class="p-4 rounded-xl bg-indigo-50 border border-indigo-200 space-y-1.5">
+            <h3 class="text-sm font-bold text-indigo-950">2. Planning Center Integration</h3>
+            <p class="text-xs text-indigo-900">Yes, Planning Center helps! Subscribe its feed into Google Calendar:</p>
+            <ul class="text-xs text-indigo-900 list-disc pl-4 space-y-1">
+              <li>Open Planning Center Services → <strong>My Schedule</strong> → <strong>Calendar Subscribe (iCal)</strong>.</li>
+              <li>Copy the <code>webcal://</code> or <code>https://</code> link.</li>
+              <li>In Google Calendar (web) → <strong>Other calendars (+)</strong> → <strong>From URL</strong> → paste it.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="p-4 rounded-xl bg-stone-50 border border-stone-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h3 class="text-sm font-bold text-stone-900">3. Your Google Sheet Backend</h3>
+            <p class="text-xs text-stone-600">All your RGC tasks, shift hours, and MDiv schedule live in your synced Google Sheet.</p>
+          </div>
+          <a href="https://docs.google.com/spreadsheets/d/1rtM0whRz1gnnAA8Xm1331U-cG5-r6M2VdhIC32pHmQ0/edit" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-stone-900 text-white text-xs font-semibold hover:bg-stone-800 shrink-0">
+            <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+            <span>Open Google Sheet</span>
+          </a>
+        </div>
+
+        <div class="p-4 rounded-xl bg-stone-50 border border-stone-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h3 class="text-sm font-bold text-stone-900">4. iPhone Home Screen &amp; Backup</h3>
+            <p class="text-xs text-stone-600">In iPhone Safari, tap <strong>Share → Add to Home Screen</strong>. Export/import your local progress anytime.</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button id="export-json-btn" class="px-3 py-1.5 rounded-xl bg-white border border-stone-300 text-xs font-semibold hover:bg-stone-100">Export JSON</button>
+            <button id="reset-demo-btn" class="px-3 py-1.5 rounded-xl bg-white border border-rose-200 text-rose-700 text-xs font-semibold hover:bg-rose-50">Reset Defaults</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="md:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur border-t border-stone-200 safe-bottom">
+    <div class="grid grid-cols-5">
+      <button data-tab="today" class="mob-nav-btn flex flex-col items-center py-2 text-[11px] font-medium">
+        <i data-lucide="sun" class="w-5 h-5 mb-0.5"></i><span>Today</span>
+      </button>
+      <button data-tab="schedule" class="mob-nav-btn flex flex-col items-center py-2 text-[11px] font-medium">
+        <i data-lucide="clock" class="w-5 h-5 mb-0.5"></i><span>Blocks</span>
+      </button>
+      <button data-tab="trackers" class="mob-nav-btn flex flex-col items-center py-2 text-[11px] font-medium">
+        <i data-lucide="book-open" class="w-5 h-5 mb-0.5"></i><span>Trackers</span>
+      </button>
+      <button data-tab="backlog" class="mob-nav-btn flex flex-col items-center py-2 text-[11px] font-medium">
+        <i data-lucide="layers" class="w-5 h-5 mb-0.5"></i><span>RGC</span>
+      </button>
+      <button data-tab="sync" class="mob-nav-btn flex flex-col items-center py-2 text-[11px] font-medium">
+        <i data-lucide="refresh-cw" class="w-5 h-5 mb-0.5"></i><span>Sync</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Quick Add Modal -->
+  <div id="modal-backdrop" class="hidden fixed inset-0 z-40 bg-stone-900/50 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white w-full sm:max-w-md rounded-t-2xl sm:rounded-2xl p-5 shadow-xl space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-bold text-stone-900">Add Task</h3>
+        <button id="modal-close-btn" class="p-1 text-stone-400 hover:text-stone-700"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <form id="modal-task-form" class="space-y-3">
+        <div>
+          <label class="block text-xs font-medium text-stone-600 mb-1">Task Title</label>
+          <input id="modal-title" type="text" required placeholder="e.g. Draft worship philosophy outline" class="w-full text-sm border border-stone-300 rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+        </div>
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label class="block text-xs font-medium text-stone-600 mb-1">Domain</label>
+            <select id="modal-domain" class="w-full text-sm border border-stone-300 rounded-xl px-2.5 py-2">
+              <option value="Redemption Grove">Redemption Grove</option>
+              <option value="Redeemer">Redeemer</option>
+              <option value="Seminary">Seminary</option>
+              <option value="Family">Family</option>
+              <option value="Work">Work</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-stone-600 mb-1">Est. Minutes</label>
+            <select id="modal-mins" class="w-full text-sm border border-stone-300 rounded-xl px-2.5 py-2">
+              <option value="15">15 min</option>
+              <option value="30" selected>30 min</option>
+              <option value="45">45 min</option>
+              <option value="60">60 min</option>
+              <option value="90">90 min</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label class="block text-xs font-medium text-stone-600 mb-1">Priority</label>
+            <select id="modal-priority" class="w-full text-sm border border-stone-300 rounded-xl px-2.5 py-2">
+              <option value="High">High</option>
+              <option value="Medium" selected>Medium</option>
+              <option value="Low">Low</option>
+            </select>
+          </div>
+          <div class="flex items-end pb-1">
+            <label class="flex items-center gap-2 text-sm text-stone-700 cursor-pointer">
+              <input id="modal-today" type="checkbox" checked class="w-4 h-4 rounded text-emerald-700" />
+              <span>Add to Today</span>
+            </label>
+          </div>
+        </div>
+        <button type="submit" class="w-full py-2.5 bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-semibold rounded-xl transition">Save Task</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="hidden fixed top-16 right-4 z-50 bg-stone-900 text-white text-xs font-medium px-3.5 py-2.5 rounded-xl shadow-lg"></div>
+
+  <script>
+    const STORAGE_KEY = 'tom_command_center_v1';
+
+    const EPHESIANS_PLAN = [
+      "Eph 1:1–3", "Eph 1:4–6", "Eph 1:7–9", "Eph 1:10–12", "Eph 1:13–15", "Eph 1:16–18",
+      "Eph 1:19–21", "Eph 1:22–23", "Eph 2:1–3", "Eph 2:4–6", "Eph 2:7–9", "Eph 2:10–12",
+      "Eph 2:13–15", "Eph 2:16–18", "Eph 2:19–22", "Eph 3:1–3", "Eph 3:4–6", "Eph 3:7–9",
+      "Eph 3:10–12", "Eph 3:13–15", "Eph 3:16–18", "Eph 3:19–21", "Eph 4:1–3", "Eph 4:4–6",
+      "Eph 4:7–9", "Eph 4:10–12", "Eph 4:13–15", "Eph 4:16–18", "Eph 4:19–21", "Eph 4:22–24",
+      "Eph 4:25–27", "Eph 4:28–30", "Eph 4:31–32", "Eph 5:1–3", "Eph 5:4–6", "Eph 5:7–9",
+      "Eph 5:10–12", "Eph 5:13–15", "Eph 5:16–18", "Eph 5:19–21", "Eph 5:22–24", "Eph 5:25–27",
+      "Eph 5:28–30", "Eph 5:31–33", "Eph 6:1–3", "Eph 6:4–6", "Eph 6:7–9", "Eph 6:10–12",
+      "Eph 6:13–15", "Eph 6:16–18", "Eph 6:19–21", "Eph 6:22–24"
+    ];
+
+    const DEFAULT_STATE = {
+      activeTab: 'today',
+      backlogFilter: 'ALL',
+      todayDayIndex: 1, // Monday Dec 14, 2026
+      todayShift: 'OFF',
+      plannerDayIndex: 1,
+      plannerShift: 'OFF',
+      decShifts: {
+        0: 'PM',       // Sun Dec 20: RAL+COA (PM) SC 5 A
+        1: 'OFF',      // Mon Dec 14: OFF
+        2: 'OFF',      // Tue Dec 15: OFF
+        3: 'VACATION', // Wed Dec 16: VACATION
+        4: 'VACATION', // Thu Dec 17: VACATION
+        5: 'PM',       // Fri Dec 18: RAL+COA (PM)
+        6: 'PM'        // Sat Dec 19: RAL+COA (PM) SC 5 A
+      },
+      tasks: [
+        { id: 't1', title: 'Begin developing philosophy of worship (Sunday morning gathering)', domain: 'Redemption Grove', priority: 'High', mins: 60, inToday: true, done: false },
+        { id: 't2', title: 'Establish Redemption Grove Social Media presence', domain: 'Redemption Grove', priority: 'High', mins: 45, inToday: true, done: false },
+        { id: 't3', title: 'Lead move from free Planning Center to full Planning Center', domain: 'Redemption Grove', priority: 'Medium', mins: 45, inToday: false, done: false },
+        { id: 't4', title: 'Create benevolence policies & practices (pre-deacons & post-deacons)', domain: 'Redemption Grove', priority: 'High', mins: 60, inToday: false, done: false },
+        { id: 't5', title: 'Begin local community presence (local news, businesses, Wake Tech)', domain: 'Redemption Grove', priority: 'Medium', mins: 45, inToday: false, done: false },
+        { id: 't6', title: 'Research & meet with local church leaders', domain: 'Redemption Grove', priority: 'Medium', mins: 60, inToday: false, done: false },
+        { id: 't7', title: 'Move from landing page to full website (beliefs, location, leadership)', domain: 'Redemption Grove', priority: 'High', mins: 90, inToday: false, done: false },
+        { id: 't8', title: 'Begin canvassing efforts in plant neighborhood', domain: 'Redemption Grove', priority: 'Medium', mins: 60, inToday: false, done: false },
+        { id: 't9', title: 'Establish Discipleship training for all members (curriculum & purpose)', domain: 'Redemption Grove', priority: 'High', mins: 60, inToday: false, done: false },
+        { id: 't10', title: 'ETH 5100: Complete today\'s 1-week-ahead reading chunk', domain: 'Seminary', priority: 'High', mins: 45, inToday: true, done: false },
+        { id: 't11', title: 'Write Sunday Call to Worship & curate worship setlist', domain: 'Redeemer', priority: 'High', mins: 45, inToday: false, done: false },
+        { id: 't12', title: 'Prep Covenant Men discussion (Tue 6–7a)', domain: 'Redeemer', priority: 'Medium', mins: 20, inToday: true, done: false },
+        { id: 't13', title: 'Community Group leader prep & member text check-in', domain: 'Redeemer', priority: 'Medium', mins: 30, inToday: false, done: false },
+        { id: 't14', title: 'Men\'s Breakfast teaching & counter prep (2nd Sat)', domain: 'Redeemer', priority: 'Medium', mins: 45, inToday: false, done: false },
+        { id: 't15', title: 'LeadMeNot software check-in with men\'s group', domain: 'Redeemer', priority: 'Low', mins: 20, inToday: false, done: false }
+      ],
+      ephesiansDoneWeeks: [],
+      readingDoneToday: false,
+      readings: [
+        { id: 'r1', course: 'ETH 5100', title: 'Intro to Christian Ethics — Module 1', pages: 72, due: '2026-12-21', doneDays: 1 },
+        { id: 'r2', course: 'EVA 5150', title: 'Disciplemaking Syllabus & Ch. 1 Preview', pages: 48, due: '2027-01-11', doneDays: 0 }
+      ],
+      members: [
+        { id: 'm1', name: 'Core Member Family #1', note: 'Praying for upcoming launch', lastContact: '2026-12-01' },
+        { id: 'm2', name: 'Core Member Family #2', note: 'Follow up on worship team interest', lastContact: '2026-11-28' },
+        { id: 'm3', name: 'Core Member Family #3', note: 'Schedule coffee or 10-min call', lastContact: '2026-12-05' }
+      ],
+      callsThisWeek: 0
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(DEFAULT_STATE);
+        return { ...structuredClone(DEFAULT_STATE), ...JSON.parse(raw) };
+      } catch {
+        return structuredClone(DEFAULT_STATE);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch {}
+    }
+
+    let state = loadState();
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => el.classList.add('hidden'), 2400);
+    }
+
+    function domainBadge(domain) {
+      const map = {
+        'Redemption Grove': 'bg-purple-50 text-purple-800 border-purple-200',
+        'Redeemer': 'bg-amber-50 text-amber-800 border-amber-200',
+        'Seminary': 'bg-indigo-50 text-indigo-800 border-indigo-200',
+        'Family': 'bg-rose-50 text-rose-800 border-rose-200',
+        'Work': 'bg-sky-50 text-sky-800 border-sky-200'
+      };
+      return map[domain] || 'bg-stone-100 text-stone-700 border-stone-200';
+    }
+
+    function fmtTime(mins) {
+      const h24 = Math.floor(mins / 60);
+      const m = mins % 60;
+      const ampm = h24 >= 12 ? 'PM' : 'AM';
+      const h12 = h24 % 12 === 0 ? 12 : h24 % 12;
+      return `${h12}:${String(m).padStart(2, '0')} ${ampm}`;
+    }
+
+    // Automatic Time-Block Builder
+    function buildTimeBlocks(dayIdx, shiftCode) {
+      const blocks = [];
+      // Shift blocks
+      if (shiftCode === 'AM/MD') {
+        blocks.push({ start: 180, end: 660, title: 'Meteorologist Shift — RAL+COA (AM/MD)', type: 'work' });
+      } else if (shiftCode === 'DAY') {
+        blocks.push({ start: 540, end: 960, title: 'Meteorologist Shift — RAL+COA (DAY)', type: 'work' });
+      } else if (shiftCode === 'PM') {
+        blocks.push({ start: 840, end: 1380, title: 'Meteorologist Shift — RAL+COA (PM)', type: 'work' });
+      }
+
+      // Fixed weekly & calendar anchors
+      if (dayIdx === 0) { // Sunday
+        blocks.push({ start: 405, end: 750, title: 'Worship Leading (6:45 AM – 12:30 PM)', type: 'church' });
+        blocks.push({ start: 750, end: 840, title: 'Lunch, Change & Commute Buffer', type: 'family' });
+      }
+      if (dayIdx === 1) { // Monday
+        blocks.push({ start: 840, end: 1020, title: 'Protected Seminary & Ministry Window (2:00 – 5:00 PM)', type: 'open-priority' });
+        blocks.push({ start: 1080, end: 1200, title: 'EVA 5150 (Spring 2027 Anchor) / Mon Study', type: 'seminary' });
+        blocks.push({ start: 1140, end: 1250, title: 'Calendar: Elder Meeting (906 Holland Rd)', type: 'church' });
+      }
+      if (dayIdx === 2) { // Tuesday
+        blocks.push({ start: 360, end: 420, title: 'Covenant Men (6:00 – 7:00 AM)', type: 'church' });
+        blocks.push({ start: 480, end: 1200, title: 'Family Day — Hard Blocked (8:00 AM – 8:00 PM)', type: 'family' });
+      }
+      if (dayIdx === 4) { // Thursday
+        blocks.push({ start: 1110, end: 1230, title: 'Calendar: RGC Elder Meeting (201 Wedge Porr Ct)', type: 'church' });
+      }
+      if (dayIdx === 6) { // Saturday
+        blocks.push({ start: 480, end: 600, title: "2nd Sat Option: Men's Breakfast (8:00 – 10:00 AM)", type: 'church' });
+      }
+
+      // Find open focus windows between 7:30 AM (450) and 9:00 PM (1260)
+      const busy = blocks.filter(b => b.type !== 'open-priority').sort((a, b) => a.start - b.start);
+      const openTasks = state.tasks.filter(t => !t.done).sort((a, b) => {
+        const p = { High: 0, Medium: 1, Low: 2 };
+        return p[a.priority] - p[b.priority];
+      });
+      let taskCursor = 0;
+
+      const dayStart = 450; // 7:30 AM
+      const dayEnd = 1260;  // 9:00 PM
+      let cursor = dayStart;
+      const slotted = [];
+
+      // First, if Monday 2-5 PM exists and isn't blocked by shift, slot tasks inside it
+      const addSlotsInGap = (gapStart, gapEnd, labelPrefix = '') => {
+        let cur = gapStart;
+        while (cur + 30 <= gapEnd && taskCursor < openTasks.length) {
+          const t = openTasks[taskCursor];
+          const dur = Math.min(t.mins, gapEnd - cur);
+          if (dur < 20) break;
+          slotted.push({
+            start: cur,
+            end: cur + dur,
+            title: `${labelPrefix}${t.title}`,
+            domain: t.domain,
+            taskId: t.id,
+            type: 'focus'
+          });
+          cur += dur + 10; // 10-min breather
+          taskCursor++;
+        }
+      };
+
+      for (const b of busy) {
+        if (b.start > cursor) {
+          addSlotsInGap(cursor, Math.min(b.start, dayEnd));
+        }
+        cursor = Math.max(cursor, b.end);
+      }
+      if (cursor < dayEnd) {
+        addSlotsInGap(cursor, dayEnd);
+      }
+
+      return [...busy, ...slotted].sort((a, b) => a.start - b.start);
+    }
+
+    function render() {
+      // Tab visibility
+      ['today', 'schedule', 'trackers', 'backlog', 'sync'].forEach(t => {
+        document.getElementById(`view-${t}`).classList.toggle('hidden', state.activeTab !== t);
+      });
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const active = btn.dataset.tab === state.activeTab;
+        btn.className = `nav-btn px-3 py-1.5 rounded-lg text-sm font-medium transition ${active ? 'bg-white text-stone-900 shadow-xs' : 'text-stone-600 hover:text-stone-900'}`;
+      });
+      document.querySelectorAll('.mob-nav-btn').forEach(btn => {
+        const active = btn.dataset.tab === state.activeTab;
+        btn.className = `mob-nav-btn flex flex-col items-center py-2 text-[11px] font-medium ${active ? 'text-emerald-700 font-semibold' : 'text-stone-500'}`;
+      });
+
+      renderToday();
+      renderPlanner();
+      renderTrackers();
+      renderBacklog();
+      lucide.createIcons();
+    }
+
+    function renderToday() {
+      const shiftSelect = document.getElementById('today-shift-select');
+      shiftSelect.value = state.todayShift;
+      document.getElementById('today-shift-pill').textContent = state.todayShift === 'OFF' ? 'OFF (Protected)' : state.todayShift;
+
+      const blocks = buildTimeBlocks(state.todayDayIndex, state.todayShift);
+      const focusCount = blocks.filter(b => b.type === 'focus').length;
+      document.getElementById('today-window-summary').innerHTML =
+        state.todayShift === 'OFF'
+          ? `Protected window: <strong class="text-stone-900">2:00 PM – 5:00 PM</strong> • <strong>${focusCount}</strong> auto-slotted focus blocks ready.`
+          : `Shift: <strong class="text-stone-900">${state.todayShift}</strong> • <strong>${focusCount}</strong> open focus blocks found around your shift.`;
+
+      // Top 3 Next Actions
+      const top3 = state.tasks.filter(t => !t.done).sort((a, b) => {
+        const p = { High: 0, Medium: 1, Low: 2 };
+        return p[a.priority] - p[b.priority];
+      }).slice(0, 3);
+
+      const top3El = document.getElementById('top3-list');
+      top3El.innerHTML = top3.length ? top3.map((t, idx) => `
+        <div class="flex items-center justify-between gap-3 bg-white/10 hover:bg-white/15 rounded-xl px-3 py-2.5 transition">
+          <button onclick="toggleTask('${t.id}')" class="flex items-center gap-2.5 text-left min-w-0 flex-1">
+            <span class="w-5 h-5 rounded-full border border-emerald-300 flex items-center justify-center text-[11px] font-bold shrink-0">${idx + 1}</span>
+            <span class="text-xs sm:text-sm font-medium text-white truncate">${t.title}</span>
+          </button>
+          <span class="text-[11px] px-2 py-0.5 rounded-lg bg-emerald-950/50 text-emerald-100 shrink-0">${t.mins}m</span>
+        </div>
+      `).join('') : `<p class="text-xs text-emerald-100">All tasks complete! Enjoy time with your family.</p>`;
+
+      // Habit 1: Ephesians
+      const nextWeekIdx = Math.min(state.ephesiansDoneWeeks.length, 51);
+      const isCurrentDone = state.ephesiansDoneWeeks.includes(nextWeekIdx);
+      document.getElementById('habit-eph-ref').textContent = `Week ${nextWeekIdx + 1}: ${EPHESIANS_PLAN[nextWeekIdx]}`;
+      document.getElementById('habit-eph-progress-label').textContent = `${state.ephesiansDoneWeeks.length} / 52 weeks`;
+      document.getElementById('habit-eph-bar').style.width = `${Math.max(2, Math.round((state.ephesiansDoneWeeks.length / 52) * 100))}%`;
+      const ephBtn = document.getElementById('habit-eph-btn');
+      ephBtn.textContent = isCurrentDone ? 'Done ✓' : 'Mark Done';
+      ephBtn.className = `px-2.5 py-1.5 rounded-xl text-xs font-semibold transition ${isCurrentDone ? 'bg-amber-600 text-white' : 'bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100'}`;
+
+      // Habit 2: Reading
+      const activeRead = state.readings[0];
+      if (activeRead) {
+        const perDay = Math.ceil(activeRead.pages / 6);
+        document.getElementById('habit-read-title').textContent = `${activeRead.course}: ${activeRead.title}`;
+        document.getElementById('habit-read-sub').textContent = `${perDay} pages today (${activeRead.doneDays}/6 days)`;
+      }
+      const readBtn = document.getElementById('habit-read-btn');
+      readBtn.textContent = state.readingDoneToday ? 'Read ✓' : 'Check Off';
+      readBtn.className = `shrink-0 px-2.5 py-1.5 rounded-xl text-xs font-semibold transition ${state.readingDoneToday ? 'bg-indigo-700 text-white' : 'bg-indigo-50 text-indigo-800 border border-indigo-200 hover:bg-indigo-100'}`;
+
+      // Habit 3: Member Call
+      const nextMember = [...state.members].sort((a, b) => a.lastContact.localeCompare(b.lastContact))[0];
+      if (nextMember) {
+        document.getElementById('habit-member-name').textContent = nextMember.name;
+        document.getElementById('habit-member-sub').textContent = `Last: ${nextMember.lastContact}`;
+      }
+      document.getElementById('habit-member-count').textContent = `${state.callsThisWeek} contacted this week`;
+
+      // Today's Auto Time-Blocks
+      const blocksEl = document.getElementById('today-blocks-list');
+      blocksEl.innerHTML = blocks.slice(0, 7).map(b => renderBlockRow(b)).join('');
+
+      // Today's Checklist
+      const todayTasks = state.tasks.filter(t => t.inToday);
+      const doneCount = todayTasks.filter(t => t.done).length;
+      document.getElementById('today-checklist-count').textContent = `${doneCount}/${todayTasks.length} done`;
+      document.getElementById('today-checklist').innerHTML = todayTasks.length ? todayTasks.map(t => `
+        <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl border ${t.done ? 'bg-stone-50 border-stone-100 opacity-60' : 'bg-white border-stone-200'}">
+          <button onclick="toggleTask('${t.id}')" class="flex items-center gap-2.5 text-left min-w-0 flex-1">
+            <span class="w-5 h-5 rounded-md border flex items-center justify-center shrink-0 ${t.done ? 'bg-emerald-700 border-emerald-700 text-white' : 'border-stone-300'}">
+              ${t.done ? '✓' : ''}
+            </span>
+            <span class="text-sm ${t.done ? 'line-through text-stone-400' : 'text-stone-800 font-medium'} truncate">${t.title}</span>
+          </button>
+          <span class="text-[11px] px-2 py-0.5 rounded-md border shrink-0 ${domainBadge(t.domain)}">${t.domain}</span>
+        </div>
+      `).join('') : `<p class="text-xs text-stone-500">No tasks in Today's list yet. Add one below or pull from RGC Backlog.</p>`;
+    }
+
+    function renderBlockRow(b) {
+      const styles = {
+        work: 'bg-sky-50 border-sky-200 text-sky-900',
+        family: 'bg-rose-50 border-rose-200 text-rose-900',
+        church: 'bg-purple-50 border-purple-200 text-purple-900',
+        seminary: 'bg-indigo-50 border-indigo-200 text-indigo-900',
+        focus: 'bg-emerald-50 border-emerald-200 text-emerald-950'
+      };
+      return `
+        <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl border text-xs ${styles[b.type] || 'bg-stone-50 border-stone-200'}">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span class="font-semibold tabular-nums shrink-0">${fmtTime(b.start)} – ${fmtTime(b.end)}</span>
+            <span class="truncate font-medium">${b.title}</span>
+          </div>
+          ${b.taskId ? `<button onclick="toggleTask('${b.taskId}')" class="shrink-0 px-2 py-0.5 rounded-md bg-white/80 border border-emerald-300 text-emerald-800 font-semibold hover:bg-white">Done</button>` : ''}
+        </div>
+      `;
+    }
+
+    function renderPlanner() {
+      document.getElementById('planner-day-select').value = String(state.plannerDayIndex);
+      document.getElementById('planner-shift-select').value = state.plannerShift;
+      const blocks = buildTimeBlocks(state.plannerDayIndex, state.plannerShift);
+      document.getElementById('planner-timeline').innerHTML = blocks.map(b => renderBlockRow(b)).join('');
+    }
+
+    function renderTrackers() {
+      // Ephesians Grid
+      document.getElementById('eph-total-badge').textContent = `${state.ephesiansDoneWeeks.length} / 52 Weeks`;
+      document.getElementById('eph-weeks-grid').innerHTML = EPHESIANS_PLAN.map((ref, idx) => {
+        const done = state.ephesiansDoneWeeks.includes(idx);
+        return `
+          <button onclick="toggleEphWeek(${idx})" class="p-2 rounded-xl border text-left transition ${done ? 'bg-amber-600 border-amber-600 text-white' : 'bg-stone-50 border-stone-200 hover:border-amber-400 text-stone-800'}">
+            <div class="text-[10px] font-semibold opacity-80">Week ${idx + 1}</div>
+            <div class="text-xs font-bold">${ref}</div>
+          </button>
+        `;
+      }).join('');
+
+      // Readings
+      document.getElementById('reading-list').innerHTML = state.readings.map(r => {
+        const perDay = Math.ceil(r.pages / 6);
+        const pct = Math.min(100, Math.round((r.doneDays / 6) * 100));
+        return `
+          <div class="p-3 rounded-xl border border-stone-200 bg-stone-50/70 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="text-xs font-bold px-2 py-0.5 rounded-md bg-indigo-100 text-indigo-800">${r.course}</span>
+                <span class="text-sm font-semibold text-stone-900">${r.title}</span>
+              </div>
+              <p class="text-xs text-stone-500 mt-1">${r.pages} pages total • <strong>${perDay} pages/day</strong> (6-day split) • Due ${r.due}</p>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <span class="text-xs font-semibold text-stone-600">${r.doneDays}/6 days (${pct}%)</span>
+              <button onclick="advanceReading('${r.id}')" class="px-3 py-1.5 rounded-xl bg-indigo-700 text-white text-xs font-semibold hover:bg-indigo-800">+1 Day</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // Core Members
+      document.getElementById('member-list').innerHTML = state.members.map(m => `
+        <div class="p-3 rounded-xl border border-stone-200 flex items-center justify-between gap-3">
+          <div class="min-w-0">
+            <div class="text-sm font-semibold text-stone-900 truncate">${m.name}</div>
+            <div class="text-xs text-stone-500 truncate">${m.note || 'Core member'} • Last contact: ${m.lastContact}</div>
+          </div>
+          <button onclick="logMemberCall('${m.id}')" class="shrink-0 px-3 py-1.5 rounded-xl bg-teal-50 text-teal-800 border border-teal-200 text-xs font-semibold hover:bg-teal-100">Log Call / Meet</button>
+        </div>
+      `).join('');
+    }
+
+    function renderBacklog() {
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        const active = btn.dataset.filter === state.backlogFilter;
+        btn.className = `filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold transition ${active ? 'bg-stone-900 text-white' : 'bg-stone-100 text-stone-600 hover:bg-stone-200'}`;
+      });
+      const filtered = state.tasks.filter(t => state.backlogFilter === 'ALL' || t.domain === state.backlogFilter);
+      document.getElementById('backlog-list').innerHTML = filtered.map(t => `
+        <div class="p-3 rounded-xl border ${t.done ? 'bg-stone-50 border-stone-100 opacity-60' : 'bg-white border-stone-200'} flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div class="flex items-start gap-2.5 min-w-0">
+            <button onclick="toggleTask('${t.id}')" class="mt-0.5 w-5 h-5 rounded-md border flex items-center justify-center shrink-0 ${t.done ? 'bg-emerald-700 border-emerald-700 text-white' : 'border-stone-300'}">
+              ${t.done ? '✓' : ''}
+            </button>
+            <div class="min-w-0">
+              <div class="text-sm font-medium ${t.done ? 'line-through text-stone-400' : 'text-stone-900'}">${t.title}</div>
+              <div class="flex items-center gap-2 mt-1 flex-wrap">
+                <span class="text-[11px] px-2 py-0.5 rounded-md border ${domainBadge(t.domain)}">${t.domain}</span>
+                <span class="text-[11px] text-stone-500">${t.priority} • ${t.mins}m</span>
+              </div>
+            </div>
+          </div>
+          <div class="flex items-center gap-2 shrink-0 self-end sm:self-center">
+            <button onclick="toggleToday('${t.id}')" class="px-2.5 py-1 rounded-lg text-xs font-semibold border ${t.inToday ? 'bg-emerald-50 border-emerald-300 text-emerald-800' : 'bg-stone-50 border-stone-200 text-stone-700 hover:bg-stone-100'}">
+              ${t.inToday ? 'In Today ✓' : '+ Today'}
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // Global actions
+    window.toggleTask = (id) => {
+      const t = state.tasks.find(x => x.id === id);
+      if (t) {
+        t.done = !t.done;
+        saveState();
+        render();
+        showToast(t.done ? 'Completed!' : 'Reopened');
+      }
+    };
+
+    window.toggleToday = (id) => {
+      const t = state.tasks.find(x => x.id === id);
+      if (t) {
+        t.inToday = !t.inToday;
+        saveState();
+        render();
+      }
+    };
+
+    window.toggleEphWeek = (idx) => {
+      const pos = state.ephesiansDoneWeeks.indexOf(idx);
+      if (pos >= 0) state.ephesiansDoneWeeks.splice(pos, 1);
+      else state.ephesiansDoneWeeks.push(idx);
+      saveState();
+      render();
+    };
+
+    window.advanceReading = (id) => {
+      const r = state.readings.find(x => x.id === id);
+      if (r && r.doneDays < 6) {
+        r.doneDays += 1;
+        saveState();
+        render();
+        showToast('Reading day logged!');
+      }
+    };
+
+    window.logMemberCall = (id) => {
+      const m = state.members.find(x => x.id === id);
+      if (m) {
+        m.lastContact = new Date().toISOString().slice(0, 10);
+        state.callsThisWeek += 1;
+        saveState();
+        render();
+        showToast(`Logged check-in with ${m.name}`);
+      }
+    };
+
+    // Event listeners
+    document.querySelectorAll('[data-tab]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.activeTab = btn.dataset.tab;
+        saveState();
+        render();
+      });
+    });
+
+    document.querySelectorAll('[data-jump]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.activeTab = btn.dataset.jump;
+        saveState();
+        render();
+      });
+    });
+
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.backlogFilter = btn.dataset.filter;
+        saveState();
+        render();
+      });
+    });
+
+    document.getElementById('today-shift-select').addEventListener('change', (e) => {
+      state.todayShift = e.target.value;
+      saveState();
+      render();
+    });
+
+    document.getElementById('planner-day-select').addEventListener('change', (e) => {
+      state.plannerDayIndex = Number(e.target.value);
+      state.plannerShift = state.decShifts[state.plannerDayIndex] || 'OFF';
+      saveState();
+      render();
+    });
+
+    document.getElementById('planner-shift-select').addEventListener('change', (e) => {
+      state.plannerShift = e.target.value;
+      saveState();
+      render();
+    });
+
+    document.getElementById('habit-eph-btn').addEventListener('click', () => {
+      const idx = Math.min(state.ephesiansDoneWeeks.length, 51);
+      if (!state.ephesiansDoneWeeks.includes(idx)) {
+        state.ephesiansDoneWeeks.push(idx);
+        saveState();
+        render();
+        showToast(`Week ${idx + 1} (${EPHESIANS_PLAN[idx]}) memorized!`);
+      }
+    });
+
+    document.getElementById('habit-read-btn').addEventListener('click', () => {
+      state.readingDoneToday = !state.readingDoneToday;
+      if (state.readingDoneToday && state.readings[0] && state.readings[0].doneDays < 6) {
+        state.readings[0].doneDays += 1;
+      }
+      saveState();
+      render();
+    });
+
+    document.getElementById('habit-member-btn').addEventListener('click', () => {
+      const nextMember = [...state.members].sort((a, b) => a.lastContact.localeCompare(b.lastContact))[0];
+      if (nextMember) window.logMemberCall(nextMember.id);
+    });
+
+    document.getElementById('refresh-top3-btn').addEventListener('click', () => {
+      render();
+      showToast('Top 3 refreshed for today');
+    });
+
+    document.getElementById('inline-today-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const input = document.getElementById('inline-today-input');
+      const val = input.value.trim();
+      if (!val) return;
+      state.tasks.unshift({
+        id: 't' + Date.now(),
+        title: val,
+        domain: 'Redemption Grove',
+        priority: 'High',
+        mins: 30,
+        inToday: true,
+        done: false
+      });
+      input.value = '';
+      saveState();
+      render();
+    });
+
+    document.getElementById('reading-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const course = document.getElementById('read-course').value.trim();
+      const title = document.getElementById('read-title').value.trim();
+      const pages = Number(document.getElementById('read-pages').value);
+      const due = document.getElementById('read-due').value;
+      if (!course || !title || !pages || !due) return;
+      state.readings.unshift({ id: 'r' + Date.now(), course, title, pages, due, doneDays: 0 });
+      e.target.reset();
+      saveState();
+      render();
+      showToast('1-week-ahead reading split created!');
+    });
+
+    document.getElementById('member-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('member-name-input').value.trim();
+      const note = document.getElementById('member-note-input').value.trim();
+      if (!name) return;
+      state.members.push({ id: 'm' + Date.now(), name, note, lastContact: '2026-12-01' });
+      e.target.reset();
+      saveState();
+      render();
+      showToast('Core member added!');
+    });
+
+    // Modal
+    const modal = document.getElementById('modal-backdrop');
+    document.getElementById('quick-add-btn').addEventListener('click', () => modal.classList.remove('hidden'));
+    document.getElementById('modal-close-btn').addEventListener('click', () => modal.classList.add('hidden'));
+    document.getElementById('modal-task-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const title = document.getElementById('modal-title').value.trim();
+      if (!title) return;
+      state.tasks.unshift({
+        id: 't' + Date.now(),
+        title,
+        domain: document.getElementById('modal-domain').value,
+        priority: document.getElementById('modal-priority').value,
+        mins: Number(document.getElementById('modal-mins').value),
+        inToday: document.getElementById('modal-today').checked,
+        done: false
+      });
+      e.target.reset();
+      modal.classList.add('hidden');
+      saveState();
+      render();
+      showToast('Task added!');
+    });
+
+    // Sync actions
+    document.getElementById('copy-email-btn').addEventListener('click', () => {
+      const email = 'tommeinersweather@gmail.com';
+      if (navigator.clipboard) navigator.clipboard.writeText(email).catch(() => {});
+      else document.execCommand('copy');
+      showToast('Copied tommeinersweather@gmail.com');
+    });
+
+    document.getElementById('export-json-btn').addEventListener('click', () => {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'tom-command-center-backup.json';
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    document.getElementById('reset-demo-btn').addEventListener('click', () => {
+      state = structuredClone(DEFAULT_STATE);
+      saveState();
+      render();
+      showToast('Reset to initial plan');
+    });
+
+    render();
+  </script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>
